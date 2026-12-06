@@ -81,18 +81,21 @@ Untuk juga menyimpan booking ke database:
 
 ## ⚙️ Data & konten
 
-Semua data sudah memakai info resmi client Chasara:
+Semua konten diambil dari file data — ubah di sana, bukan di komponen:
 
-| Item | Lokasi | Status |
-| --- | --- | --- |
-| Kontak, alamat, IG, jam, aturan | `src/data/siteConfig.js` | ✅ data asli |
-| Kamar (Deluxe Room) | `src/data/rooms.js` | ✅ data asli |
-| Menu Chasara Coffee | `src/data/menu.js` | ✅ data asli |
-| Foto kamar & menu | `public/images/` | ✅ foto asli |
-| Koordinat Google Maps | `src/pages/Kontak.jsx` | ⚠️ pakai pencarian alamat (`Jl. Kampung Pinisi, Klandasan`). Ganti dengan pin lokasi presisi bila perlu. |
+| Item | File |
+| --- | --- |
+| Alamat, kontak, jam, aturan, early/late check-in | `src/data/site.js` |
+| Kamar & galeri | `src/data/rooms.js` |
+| Menu Chasara Coffee (`signature`, `featured`) | `src/data/menu.js` |
+| Navigasi | `src/data/navigation.js` |
+| Foto | `public/images/` |
 
-**Brand:** palet coral + sage + teal + krem (dari logo & poster resmi Chasara),
-font Playfair Display + Plus Jakarta Sans + Caveat (tagline). Token warna ada di
+> Peta Google Maps memakai pencarian alamat (`Jl. Kampung Pinisi, Klandasan`). Ganti dengan pin presisi bila perlu.
+
+**Desain:** konsep *"siang di kamar, malam di lantai tiga"*. Halaman guesthouse bernuansa kertas,
+halaman Coffee bertema malam (buka 16.00–22.00). Font **Gloock** (judul), **Schibsted Grotesk** (teks),
+**Martian Mono** (label). Palet `paper` / `ink` / `harbor` / `amber` / `chili` — token ada di
 `src/index.css` (`@theme`).
 
 ---
@@ -110,11 +113,21 @@ font Playfair Display + Plus Jakarta Sans + Caveat (tagline). Token warna ada di
 
 ```
 src/
-├── components/   # Navbar, Footer, RoomCard, MenuCard, TestimonialCard, dll.
-├── pages/        # Home, Kamar, Coffee, Reservasi, Kontak
-├── data/         # rooms.js, menu.js, siteConfig.js
-├── hooks/        # useReveal, useBooking
-├── lib/          # supabase.js
-├── App.jsx
-└── main.jsx
+├── data/            # konten statis (site, rooms, menu, navigation)
+├── lib/             # fungsi murni: format, dates, whatsapp, cx, supabase client
+├── services/        # bookingRepository (akses Supabase)
+├── features/booking # validateBooking, bookingMessage (logika murni)
+├── hooks/           # useBookingForm, useBookingSubmit, useReveal, useLockBodyScroll
+├── components/
+│   ├── ui/          # Button, Field, Container, PageHeader, SectionHeading, ...
+│   ├── layout/      # Navbar, Footer, ScrollToTop
+│   ├── home/        # bagian-bagian beranda
+│   ├── room/        # PriceTag, FacilityList, RoomGallery, StayPolicies, HouseRules
+│   ├── coffee/      # MenuList, MenuBoard
+│   ├── booking/     # BookingForm, BookingSummary
+│   └── shared/      # ClosingCta
+└── pages/           # Home, Kamar, Coffee, Reservasi, Kontak, NotFound
 ```
+
+Prinsip: komponen hanya menampilkan; logika ada di hook/fungsi murni; akses database lewat
+repository yang bisa diganti (`useBookingSubmit(repository)`).

@@ -1,12 +1,13 @@
-import { Routes, Route } from 'react-router-dom'
-import Navbar from './components/Navbar'
-import Footer from './components/Footer'
-import ScrollToTop from './components/ScrollToTop'
+import { Route, Routes } from 'react-router-dom'
+import Navbar from './components/layout/Navbar'
+import Footer from './components/layout/Footer'
+import ScrollToTop from './components/layout/ScrollToTop'
 import Home from './pages/Home'
 import Kamar from './pages/Kamar'
 import Coffee from './pages/Coffee'
 import Reservasi from './pages/Reservasi'
 import Kontak from './pages/Kontak'
+import NotFound from './pages/NotFound'
 
 export default function App() {
   return (
@@ -20,8 +21,7 @@ export default function App() {
           <Route path="/coffee" element={<Coffee />} />
           <Route path="/reservasi" element={<Reservasi />} />
           <Route path="/kontak" element={<Kontak />} />
-          {/* Fallback ke beranda untuk rute tak dikenal */}
-          <Route path="*" element={<Home />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
       <Footer />
