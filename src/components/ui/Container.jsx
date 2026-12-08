@@ -1,5 +1,9 @@
 import { cx } from '../../lib/cx'
 
-export default function Container({ as: Tag = 'div', className, children }) {
-  return <Tag className={cx('mx-auto w-full max-w-[1240px] px-5 sm:px-8', className)}>{children}</Tag>
+export default function Container({ as: Tag = 'div', className, children, ...rest }) {
+  return (
+    <Tag className={cx('mx-auto w-full max-w-[1280px] px-6 sm:px-10', className)} {...rest}>
+      {children}
+    </Tag>
+  )
 }

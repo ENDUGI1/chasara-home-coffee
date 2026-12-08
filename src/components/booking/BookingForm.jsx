@@ -15,7 +15,7 @@ export default function BookingForm({ form, errors, limits, room, onChange, onSu
   })
 
   return (
-    <form onSubmit={onSubmit} noValidate className="grid gap-x-8 gap-y-9 sm:grid-cols-2">
+    <form onSubmit={onSubmit} noValidate className="grid gap-x-10 gap-y-10 sm:grid-cols-2">
       <Field id="name" label="Nama lengkap" error={errors.name} className="sm:col-span-2">
         <input type="text" autoComplete="name" placeholder="Sesuai KTP/paspor" {...bind('name')} />
       </Field>
@@ -55,24 +55,22 @@ export default function BookingForm({ form, errors, limits, room, onChange, onSu
       </Field>
 
       <Field id="notes" label="Catatan" optional className="sm:col-span-2">
-        <textarea rows={2} placeholder="Perkiraan jam tiba, permintaan early check-in, dll." {...bind('notes')} />
+        <textarea rows={2} placeholder="Perkiraan jam kedatangan, permintaan early check-in, dll." {...bind('notes')} />
       </Field>
 
       <div className="sm:col-span-2">
         {submitError && (
-          <p role="alert" className="mb-5 border-l-4 border-chili-500 bg-chili-100 px-4 py-3 text-sm text-chili-600">
+          <p role="alert" className="mb-6 border-l-2 border-red-800/60 bg-bone-50 px-5 py-4 text-sm text-red-900">
             {submitError}
           </p>
         )}
-        <Button
-          type="submit"
-          size="lg"
-          disabled={submitting}
-          className="w-full sm:w-auto"
-          icon={submitting ? <Loader2 aria-hidden className="h-4 w-4 animate-spin" /> : undefined}
-        >
-          {submitting ? 'Menyimpan…' : 'Kirim & lanjut ke WhatsApp'}
+        <Button type="submit" disabled={submitting} className="w-full sm:w-auto">
+          {submitting && <Loader2 aria-hidden className="h-4 w-4 animate-spin" strokeWidth={1.5} />}
+          {submitting ? 'Menyimpan…' : 'Kirim & konfirmasi via WhatsApp'}
         </Button>
+        <p className="mt-5 text-sm text-mist-600">
+          WhatsApp akan terbuka dengan pesan reservasi yang sudah tersusun.
+        </p>
       </div>
     </form>
   )

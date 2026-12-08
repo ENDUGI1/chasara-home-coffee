@@ -1,10 +1,11 @@
 import Container from '../components/ui/Container'
 import Reveal from '../components/ui/Reveal'
 import Button from '../components/ui/Button'
+import Ornament from '../components/ui/Ornament'
 import PageHeader from '../components/ui/PageHeader'
 import SectionHeading from '../components/ui/SectionHeading'
 import MenuBoard from '../components/coffee/MenuBoard'
-import { menu, menuItemCount } from '../data/menu'
+import { menu } from '../data/menu'
 import { BRAND, COFFEE, CONTACTS, GREETINGS, HOURS } from '../data/site'
 import { whatsappUrl } from '../lib/whatsapp'
 
@@ -16,11 +17,11 @@ const INFO = [
 
 function CoffeeInfo() {
   return (
-    <dl className="space-y-3">
+    <dl className="mx-auto grid max-w-3xl gap-8 border-t border-bone-50/15 pt-10 sm:grid-cols-3">
       {INFO.map(([label, value]) => (
-        <div key={label} className="flex justify-between gap-6 border-b border-paper-50/15 pb-3">
-          <dt className="eyebrow pt-1 text-paper-200/55">{label}</dt>
-          <dd className="text-right text-paper-50">{value}</dd>
+        <div key={label}>
+          <dt className="label text-bone-200/50">{label}</dt>
+          <dd className="mt-3 font-serif text-lg">{value}</dd>
         </div>
       ))}
     </dl>
@@ -29,49 +30,56 @@ function CoffeeInfo() {
 
 export default function Coffee() {
   return (
-    <div className="bg-ink-900 text-paper-50">
+    <>
       <PageHeader
-        tone="night"
+        tone="dark"
         label={`${BRAND.coffee} · ${COFFEE.floor}`}
-        title="Buka saat matahari turun."
-        lead={`${BRAND.coffeeTagline}.`}
-        aside={<CoffeeInfo />}
-      />
+        title={
+          <>
+            Secangkir kopi, <em className="text-teal-200">sejuta inspirasi</em>
+          </>
+        }
+        lead="Kedai kopi di lantai tiga Chasara Home. Kopi, teh, dan camilan hangat — setiap sore hingga malam."
+      >
+        <CoffeeInfo />
+      </PageHeader>
 
-      <section className="border-t border-paper-50/10 py-20 lg:py-28">
+      <section className="py-28 lg:py-36">
         <Container>
-          <div className="mb-14 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <SectionHeading tone="dark" index="01" label={`${menuItemCount} menu`} title="Menu" />
-            <p className="eyebrow text-paper-200/55">Harga dalam ribu rupiah</p>
+          <div className="text-center">
+            <p className="label text-teal-700">Menu</p>
+            <h2 className="mt-5 text-[clamp(2.5rem,5vw,3.75rem)]">
+              Dari bar <em>kami</em>
+            </h2>
+            <p className="mt-5 text-sm italic text-mist-600">Harga dalam ribuan rupiah</p>
+            <Ornament className="mt-10" />
           </div>
-          <MenuBoard groups={menu} />
+          <div className="mt-20">
+            <MenuBoard groups={menu} />
+          </div>
         </Container>
       </section>
 
-      <section className="border-t border-paper-50/10 py-20 lg:py-28">
-        <Container className="grid gap-12 lg:grid-cols-12 lg:items-end">
+      <section className="bg-slate-900 py-28 text-bone-50 lg:py-36">
+        <Container className="flex flex-col items-center text-center">
           <SectionHeading
-            className="lg:col-span-7"
+            align="center"
             tone="dark"
-            index="02"
-            label="Sewa tempat"
-            title="Kolaborasi, event, atau private party?"
-            lead="Lantai tiga bisa dipakai untuk acara komunitas, kolaborasi brand, sampai pesta kecil. Ngobrol dulu soal tanggal dan kebutuhanmu."
+            label="Ruang untuk acara"
+            title={
+              <>
+                Kolaborasi, event, <em className="text-teal-200">&amp; private party</em>
+              </>
+            }
+            lead="Lantai tiga dapat digunakan untuk acara komunitas, kolaborasi, hingga perayaan kecil. Hubungi kami untuk tanggal dan kebutuhan Anda."
           />
-          <Reveal className="lg:col-span-5">
-            <ul className="mb-8 flex flex-wrap gap-2">
-              {COFFEE.services.map((service) => (
-                <li key={service} className="eyebrow border border-paper-50/25 px-3 py-1.5 text-paper-200">
-                  {service}
-                </li>
-              ))}
-            </ul>
-            <Button href={whatsappUrl(CONTACTS.coffee.wa, GREETINGS.coffee)} variant="amber" size="lg" className="w-full">
-              WA Coffee {CONTACTS.coffee.label}
+          <Reveal className="mt-12">
+            <Button href={whatsappUrl(CONTACTS.coffee.wa, GREETINGS.coffee)} variant="light">
+              WhatsApp {CONTACTS.coffee.label}
             </Button>
           </Reveal>
         </Container>
       </section>
-    </div>
+    </>
   )
 }

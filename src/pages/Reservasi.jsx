@@ -12,7 +12,7 @@ import { CONTACTS } from '../data/site'
 import { buildBookingMessage } from '../features/booking/bookingMessage'
 import { whatsappUrl } from '../lib/whatsapp'
 
-const SUCCESS_MESSAGE = 'Reservasi terkirim. Lanjutkan konfirmasi di WhatsApp yang baru terbuka.'
+const SUCCESS_MESSAGE = 'Terima kasih. Silakan lanjutkan konfirmasi di WhatsApp yang baru terbuka.'
 
 export default function Reservasi() {
   const [params] = useSearchParams()
@@ -40,12 +40,16 @@ export default function Reservasi() {
     <>
       <PageHeader
         label="Reservasi"
-        title="Pesan kamar."
-        lead="Isi tanggal dan data singkat. Setelah dikirim, WhatsApp terbuka dengan pesan yang sudah tersusun — tinggal tekan kirim."
+        title={
+          <>
+            Rencanakan <em>masa inap</em> Anda
+          </>
+        }
+        lead="Isi tanggal dan data singkat Anda. Kami akan mengonfirmasi ketersediaan kamar melalui WhatsApp."
       />
 
       <section className="pb-20 lg:pb-28">
-        <Container className="grid gap-14 border-t border-ink-900/15 pt-12 lg:grid-cols-12 lg:gap-16">
+        <Container className="grid gap-16 lg:grid-cols-12 lg:gap-20">
           <div className="lg:col-span-7">
             <BookingForm
               form={booking.form}
@@ -59,7 +63,7 @@ export default function Reservasi() {
             />
           </div>
           <aside className="lg:col-span-5">
-            <div className="lg:sticky lg:top-32">
+            <div className="lg:sticky lg:top-28">
               <BookingSummary room={booking.room} form={booking.form} nights={booking.nights} total={booking.total} />
             </div>
           </aside>

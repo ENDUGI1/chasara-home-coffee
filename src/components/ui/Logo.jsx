@@ -1,23 +1,39 @@
 import { cx } from '../../lib/cx'
 
-/** Ikon atap dari logo Chasara. Warna mengikuti `currentColor`. */
+/** Atap dari logo Chasara (garis tipis). Warna mengikuti `currentColor`. */
 export function RoofMark({ className }) {
   return (
-    <svg viewBox="0 0 32 32" aria-hidden="true" className={cx('h-7 w-7', className)}>
-      <path d="M4 22 16 10l12 12" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="square" />
-      <path d="M10 18.2 16 12.4l2.6 2.5-6.2 5z" fill="currentColor" />
+    <svg viewBox="0 0 40 20" aria-hidden="true" className={cx('h-3 w-6', className)}>
+      <path d="M2 18 20 3l18 15" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M11 14.6 20 7l3.4 2.9L14.4 17z" fill="currentColor" />
     </svg>
   )
 }
 
-/** Wordmark "Chasara" + sub-label. */
-export function Wordmark({ className, markClassName, sub = 'Home & Coffee' }) {
+/**
+ * Wordmark meniru logo resmi: atap di atas "CHASARA", sans tipis berspasi lebar.
+ * size: 'sm' (navbar) | 'lg' (footer)
+ */
+export function Wordmark({ size = 'sm', className, roofClassName = 'text-teal-300' }) {
+  const large = size === 'lg'
   return (
-    <span className={cx('flex items-center gap-2.5', className)}>
-      <RoofMark className={markClassName} />
-      <span className="flex flex-col leading-none">
-        <span className="font-display text-[1.4rem] tracking-tight">Chasara</span>
-        <span className="eyebrow mt-1 whitespace-nowrap text-[9px] opacity-70">{sub}</span>
+    <span className={cx('inline-flex flex-col items-center leading-none', className)}>
+      <RoofMark className={cx(roofClassName, large ? 'mb-2 h-5 w-10' : 'mb-1 h-2.5 w-5')} />
+      <span
+        className={cx(
+          'font-sans font-light uppercase',
+          large ? 'text-4xl tracking-[0.32em]' : 'text-[1.05rem] tracking-[0.34em]',
+        )}
+      >
+        Chasara
+      </span>
+      <span
+        className={cx(
+          'font-sans font-light uppercase opacity-80',
+          large ? 'mt-2 text-xs tracking-[0.6em]' : 'mt-1 text-[0.5rem] tracking-[0.55em]',
+        )}
+      >
+        Home &amp; Coffee
       </span>
     </span>
   )

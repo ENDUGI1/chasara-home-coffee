@@ -1,32 +1,52 @@
 import Container from './Container'
+import Ornament from './Ornament'
 import { cx } from '../../lib/cx'
 
-const TONES = {
-  paper: { section: 'bg-paper-100 text-ink-900', label: 'text-chili-500', lead: 'text-ink-500', rule: 'border-ink-900/15' },
-  night: { section: 'bg-ink-900 text-paper-50', label: 'text-amber-400', lead: 'text-paper-200/75', rule: 'border-paper-50/15' },
-  harbor: { section: 'bg-harbor-800 text-paper-50', label: 'text-amber-400', lead: 'text-paper-200/75', rule: 'border-paper-50/15' },
-}
+const delay = (ms) => ({ animationDelay: `${ms}ms` })
 
-/** Kepala halaman: label mono, judul besar, paragraf pembuka, + slot `aside` opsional. */
-export default function PageHeader({ label, title, lead, aside, tone = 'paper' }) {
-  const t = TONES[tone]
+/**
+ * Kepala halaman terpusat.
+ * - `image` → foto penuh dengan lapisan gelap (teks terang)
+ * - `tone="dark"` → latar slate tanpa foto
+ * - default → latar terang
+ */
+export default function PageHeader({ label, title, lead, image, tone = 'light', children }) {
+  const dark = Boolean(image) || tone === 'dark'
 
   return (
-    <section className={t.section}>
-      <Container className="pt-14 pb-12 lg:pt-20 lg:pb-16">
-        <p className={cx('eyebrow hero-rise', t.label)}>{label}</p>
-        <div className={cx('mt-6 grid gap-8 border-t pt-8 lg:grid-cols-12', t.rule)}>
-          <h1
-            className="hero-rise text-[clamp(2.75rem,7vw,5.75rem)] leading-[0.95] lg:col-span-8"
-            style={{ animationDelay: '80ms' }}
+    <section
+      className={cx(
+        'relative overflow-hidden',
+        dark ? 'bg-slate-900 text-bone-50' : 'bg-bone-100 text-slate-900',
+        image ? 'flex min-h-[78svh] items-end' : '',
+      )}
+    >
+      {image && (
+        <>
+          <img src={image} alt="" aria-hidden className="slow-zoom absolute inset-0 h-full w-full object-cover" />
+          <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/40 to-slate-950/30" />
+        </>
+      )}
+
+      <Container className={cx('relative text-center', image ? 'pb-20 pt-40' : dark ? 'pb-24 pt-44' : 'pb-16 pt-32 lg:pt-36')}>
+        <p className={cx('label fade-up', dark ? 'text-teal-300' : 'text-teal-700')}>{label}</p>
+        <h1 className="fade-up mx-auto mt-6 max-w-4xl text-[clamp(2.75rem,6.5vw,5.25rem)] leading-[1.02]" style={delay(150)}>
+          {title}
+        </h1>
+        {lead && (
+          <p
+            className={cx('fade-up mx-auto mt-7 max-w-xl text-[1.0625rem] leading-[1.85]', dark ? 'text-bone-200/85' : 'text-slate-600')}
+            style={delay(300)}
           >
-            {title}
-          </h1>
-          <div className="hero-rise flex flex-col justify-end gap-6 lg:col-span-4" style={{ animationDelay: '160ms' }}>
-            {lead && <p className={cx('text-lg leading-relaxed', t.lead)}>{lead}</p>}
-            {aside}
+            {lead}
+          </p>
+        )}
+        {children && (
+          <div className="fade-up mt-10" style={delay(450)}>
+            {children}
           </div>
-        </div>
+        )}
+        {!image && !children && <Ornament className="fade-up mt-12" />}
       </Container>
     </section>
   )

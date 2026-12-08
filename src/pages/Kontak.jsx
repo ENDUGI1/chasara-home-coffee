@@ -15,17 +15,11 @@ const CHANNELS = [
   { label: 'Instagram', value: `@${SOCIAL.instagram.handle}`, href: SOCIAL.instagram.url },
 ]
 
-const SCHEDULE = [
-  ['Check-in', `${HOURS.checkIn} ${HOURS.timezone}`],
-  ['Check-out', `${HOURS.checkOut} ${HOURS.timezone}`],
-  ['Chasara Coffee', `${HOURS.coffeeOpen}–${HOURS.coffeeClose} ${HOURS.timezone}`],
-]
-
-function LedgerRow({ label, children }) {
+function InfoBlock({ label, children }) {
   return (
-    <div className="grid grid-cols-[minmax(0,9rem)_1fr] items-baseline gap-4 border-b border-ink-900/15 py-4">
-      <dt className="eyebrow text-ink-400">{label}</dt>
-      <dd className="text-[17px]">{children}</dd>
+    <div className="border-t border-slate-900/10 py-8">
+      <h2 className="label text-teal-700">{label}</h2>
+      <div className="mt-4 text-[1.0625rem] leading-[1.85] text-slate-700">{children}</div>
     </div>
   )
 }
@@ -35,47 +29,61 @@ export default function Kontak() {
     <>
       <PageHeader
         label="Kontak"
-        title={`Mampir ke ${LOCATION.area}.`}
-        lead={LOCATION.full}
-        aside={
-          <Button href={MAPS_LINK} variant="outline">
-            Buka di Google Maps
-          </Button>
+        title={
+          <>
+            Kunjungi <em>kami</em>
+          </>
         }
+        lead="Kami senang membantu pertanyaan seputar kamar, menginap, maupun Chasara Coffee."
       />
 
-      <section className="pb-20 lg:pb-28">
-        <Container className="grid gap-14 lg:grid-cols-12">
+      <section className="pb-28 lg:pb-36">
+        <Container className="grid gap-14 lg:grid-cols-12 lg:gap-20">
           <Reveal className="lg:col-span-5">
-            <h2 className="eyebrow text-chili-500">Hubungi</h2>
-            <dl className="mt-4 border-t border-ink-900/15">
-              {CHANNELS.map((channel) => (
-                <LedgerRow key={channel.label} label={channel.label}>
-                  <a href={channel.href} target="_blank" rel="noreferrer" className="border-b border-current pb-0.5 hover:text-chili-500">
-                    {channel.value}
-                  </a>
-                </LedgerRow>
-              ))}
-            </dl>
+            <InfoBlock label="Alamat">
+              <p className="font-serif text-2xl leading-snug text-slate-900">
+                {LOCATION.street}, {LOCATION.area}
+              </p>
+              <p className="mt-2">
+                {LOCATION.district}, {LOCATION.province}
+              </p>
+              <Button href={MAPS_LINK} variant="outline" className="mt-6">
+                Petunjuk arah
+              </Button>
+            </InfoBlock>
 
-            <h2 className="eyebrow mt-12 text-chili-500">Jam</h2>
-            <dl className="mt-4 border-t border-ink-900/15">
-              {SCHEDULE.map(([label, value]) => (
-                <LedgerRow key={label} label={label}>
-                  {value}
-                </LedgerRow>
-              ))}
-            </dl>
+            <InfoBlock label="Hubungi">
+              <dl className="space-y-3">
+                {CHANNELS.map((channel) => (
+                  <div key={channel.label} className="flex flex-wrap justify-between gap-x-6">
+                    <dt className="text-mist-600">{channel.label}</dt>
+                    <dd>
+                      <a href={channel.href} target="_blank" rel="noreferrer" className="text-slate-900 underline decoration-slate-900/25 underline-offset-4 transition-colors hover:text-teal-700">
+                        {channel.value}
+                      </a>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </InfoBlock>
+
+            <InfoBlock label="Jam">
+              <p>
+                Check-in {HOURS.checkIn} · Check-out {HOURS.checkOut} {HOURS.timezone}
+                <br />
+                Chasara Coffee {HOURS.coffeeOpen}–{HOURS.coffeeClose} {HOURS.timezone}
+              </p>
+            </InfoBlock>
           </Reveal>
 
-          <Reveal delay={100} className="lg:col-span-7">
-            <div className="h-[360px] overflow-hidden border border-ink-900/15 bg-paper-200 lg:h-full lg:min-h-[520px]">
+          <Reveal delay={150} className="lg:col-span-7">
+            <div className="h-[380px] overflow-hidden bg-bone-200 lg:h-full lg:min-h-[560px]">
               <iframe
                 title="Lokasi Chasara Home di Google Maps"
                 src={MAPS_EMBED}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                className="h-full w-full grayscale-[0.85] contrast-[1.05]"
+                className="h-full w-full grayscale-[0.9] contrast-[0.95]"
               />
             </div>
           </Reveal>

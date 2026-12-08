@@ -93,9 +93,9 @@ Semua konten diambil dari file data — ubah di sana, bukan di komponen:
 
 > Peta Google Maps memakai pencarian alamat (`Jl. Kampung Pinisi, Klandasan`). Ganti dengan pin presisi bila perlu.
 
-**Desain:** konsep *"siang di kamar, malam di lantai tiga"*. Halaman guesthouse bernuansa kertas,
-halaman Coffee bertema malam (buka 16.00–22.00). Font **Gloock** (judul), **Schibsted Grotesk** (teks),
-**Martian Mono** (label). Palet `paper` / `ink` / `harbor` / `amber` / `chili` — token ada di
+**Desain:** *quiet luxury* ala hotel butik. Palet diturunkan dari logo resmi Chasara
+(abu-abu batu `mist` + teal muda `teal` pada atap), dengan latar `bone` dan bagian gelap `slate`.
+Font **Bodoni Moda** (judul) dan **Jost** (teks & wordmark — selaras logo). Token ada di
 `src/index.css` (`@theme`).
 
 ---
@@ -117,12 +117,12 @@ src/
 ├── lib/             # fungsi murni: format, dates, whatsapp, cx, supabase client
 ├── services/        # bookingRepository (akses Supabase)
 ├── features/booking # validateBooking, bookingMessage (logika murni)
-├── hooks/           # useBookingForm, useBookingSubmit, useReveal, useLockBodyScroll
+├── hooks/           # useBookingForm, useBookingSubmit, useReveal, useScrolled, useLockBodyScroll
 ├── components/
-│   ├── ui/          # Button, Field, Container, PageHeader, SectionHeading, ...
+│   ├── ui/          # Button, Field, Container, PageHeader, SectionHeading, Ornament, ...
 │   ├── layout/      # Navbar, Footer, ScrollToTop
 │   ├── home/        # bagian-bagian beranda
-│   ├── room/        # PriceTag, FacilityList, RoomGallery, StayPolicies, HouseRules
+│   ├── room/        # PriceTag, RoomDetails, FacilityList, RoomGallery, StayPolicies, HouseRules
 │   ├── coffee/      # MenuList, MenuBoard
 │   ├── booking/     # BookingForm, BookingSummary
 │   └── shared/      # ClosingCta

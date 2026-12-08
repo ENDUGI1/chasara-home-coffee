@@ -1,31 +1,24 @@
 import { cx } from '../../lib/cx'
 
+const TONES = {
+  light: { label: 'text-teal-700', title: 'text-slate-900', lead: 'text-slate-600' },
+  dark: { label: 'text-teal-300', title: 'text-bone-50', lead: 'text-bone-200/75' },
+}
+
 /**
- * Judul bagian bergaya cetak: nomor + label mono, garis tipis, judul display.
- * tone="dark" untuk dipakai di atas latar gelap.
+ * Judul bagian: label kecil, judul serif, paragraf pembuka opsional.
+ * `title` boleh berisi <em> untuk aksen miring.
  */
-export default function SectionHeading({ index, label, title, lead, tone = 'light', className }) {
-  const dark = tone === 'dark'
+export default function SectionHeading({ label, title, lead, tone = 'light', align = 'left', className }) {
+  const t = TONES[tone]
+  const centered = align === 'center'
 
   return (
-    <header className={cx('max-w-3xl', className)}>
-      <p className={cx('eyebrow flex items-center gap-3', dark ? 'text-amber-400' : 'text-chili-500')}>
-        {index && <span>{index}</span>}
-        <span aria-hidden className={cx('h-px w-8', dark ? 'bg-amber-400/60' : 'bg-chili-500/60')} />
-        <span className={dark ? 'text-paper-200' : 'text-ink-500'}>{label}</span>
-      </p>
-      <h2
-        className={cx(
-          'mt-5 text-[clamp(2.25rem,5vw,3.75rem)]',
-          dark ? 'text-paper-50' : 'text-ink-900',
-        )}
-      >
-        {title}
-      </h2>
+    <header className={cx(centered && 'mx-auto text-center', 'max-w-2xl', className)}>
+      {label && <p className={cx('label', t.label)}>{label}</p>}
+      <h2 className={cx('mt-5 text-[clamp(2.25rem,4.4vw,3.5rem)]', t.title)}>{title}</h2>
       {lead && (
-        <p className={cx('mt-5 max-w-xl text-lg leading-relaxed', dark ? 'text-paper-200/80' : 'text-ink-500')}>
-          {lead}
-        </p>
+        <p className={cx('mt-6 text-[1.0625rem] leading-[1.85]', centered && 'mx-auto', 'max-w-xl', t.lead)}>{lead}</p>
       )}
     </header>
   )

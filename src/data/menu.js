@@ -40,7 +40,7 @@ export const menu = [
     category: 'Makanan',
     items: [
       { name: 'Indomie Kuah', price: 15000, desc: 'Hangat' },
-      { name: 'Indomie Goreng', price: 15000, desc: 'Teman begadang', featured: true },
+      { name: 'Indomie Goreng', price: 15000, desc: 'Gurih', featured: true },
     ],
   },
   {

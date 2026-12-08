@@ -1,67 +1,50 @@
 import Container from '../ui/Container'
 import Button from '../ui/Button'
-import TextLink from '../ui/TextLink'
 import { BOOKING_PATH } from '../../data/navigation'
-import { DEFAULT_ROOM } from '../../data/rooms'
-import { COFFEE, LOCATION } from '../../data/site'
-import { formatThousands } from '../../lib/format'
+import { HOURS, LOCATION } from '../../data/site'
 
-const rise = (ms) => ({ animationDelay: `${ms}ms` })
+const delay = (ms) => ({ animationDelay: `${ms}ms` })
 
 export default function HomeHero() {
   return (
-    <section className="border-b border-ink-900/10">
-      <Container className="grid gap-12 pt-10 pb-14 lg:grid-cols-12 lg:gap-10 lg:pt-16 lg:pb-20">
-        <div className="flex flex-col lg:col-span-7">
-          <p className="eyebrow hero-rise text-chili-500">
-            Guesthouse & kopi — {LOCATION.area}, {LOCATION.city}
-          </p>
+    <section className="relative flex min-h-[100svh] flex-col overflow-hidden bg-slate-950 text-bone-50">
+      <img
+        src="/images/hero-headboard.jpeg"
+        alt="Headboard beludru dan cahaya hangat di kamar Chasara Home"
+        fetchpriority="high"
+        className="slow-zoom absolute inset-0 h-full w-full object-cover object-[50%_55%]"
+      />
+      <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-slate-950/60 via-slate-950/35 to-slate-950/80" />
 
-          <h1
-            className="hero-rise mt-7 text-[clamp(2.75rem,11vw,5.5rem)] lg:text-[clamp(4rem,6.6vw,6.5rem)] leading-[0.88] tracking-[-0.025em]"
-            style={rise(80)}
-          >
-            Tidur nyenyak.
-            <br />
-            <span className="text-harbor-700">Ngopi di</span>
-            <br />
-            <span className="text-harbor-700">lantai tiga.</span>
-          </h1>
-
-          <div className="hero-rise mt-auto pt-10" style={rise(180)}>
-            <p className="max-w-md text-lg leading-relaxed text-ink-500">
-              Chasara Home adalah guesthouse kecil di {LOCATION.street}. Satu gedung dengan Chasara
-              Coffee di {COFFEE.floor.toLowerCase()} — tempat menutup hari dengan secangkir kopi.
-            </p>
-            <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-5">
-              <Button to={BOOKING_PATH} size="lg">
-                Pesan kamar
-              </Button>
-              <TextLink to="/kamar">Lihat kamarnya</TextLink>
-            </div>
-          </div>
+      <Container className="relative flex flex-1 flex-col items-center justify-center pt-28 pb-16 text-center">
+        <p className="label fade-up text-teal-200">
+          Guesthouse &amp; Coffee · {LOCATION.city}
+        </p>
+        <h1 className="fade-up mt-8 text-[clamp(3rem,8vw,6.75rem)] leading-[0.98]" style={delay(200)}>
+          Nyaman menginap,
+          <br />
+          <em className="text-teal-200">nikmat ngopi.</em>
+        </h1>
+        <p className="fade-up mt-8 max-w-md text-[1.0625rem] leading-[1.85] text-bone-200/85" style={delay(400)}>
+          Guesthouse yang tenang di {LOCATION.area}, dengan kedai kopi di lantai tiga.
+        </p>
+        <div className="fade-up mt-12 flex flex-col gap-4 sm:flex-row" style={delay(600)}>
+          <Button to={BOOKING_PATH} variant="light">
+            Reservasi kamar
+          </Button>
+          <Button to="/kamar" variant="outlineLight">
+            Lihat kamar
+          </Button>
         </div>
+      </Container>
 
-        <figure className="hero-rise relative lg:col-span-5" style={rise(240)}>
-          <div className="relative">
-            <img
-              src={DEFAULT_ROOM.image}
-              alt={`${DEFAULT_ROOM.name} Chasara Home dengan lampu hangat di balik headboard`}
-              className="aspect-[4/5] w-full bg-ink-800 object-cover"
-              fetchpriority="high"
-            />
-            <div className="absolute -bottom-5 -left-3 bg-amber-400 px-5 py-4 text-ink-900 shadow-[6px_6px_0_0_var(--color-ink-900)] sm:-left-6">
-              <p className="eyebrow">{DEFAULT_ROOM.name}</p>
-              <p className="mt-1 font-display text-3xl leading-none">
-                Rp{formatThousands(DEFAULT_ROOM.price)}rb
-                <span className="ml-1 font-sans text-sm">/ malam</span>
-              </p>
-            </div>
-          </div>
-          <figcaption className="eyebrow mt-10 text-right text-ink-400">
-            Kamar Deluxe — lampu hangat, sprei putih bergaris.
-          </figcaption>
-        </figure>
+      <Container className="label relative flex justify-between gap-6 border-t border-bone-50/15 py-6 text-[0.625rem] text-bone-200/70">
+        <span>
+          {LOCATION.street}, {LOCATION.area}
+        </span>
+        <span className="hidden sm:inline">
+          Check-in {HOURS.checkIn} · Check-out {HOURS.checkOut} {HOURS.timezone}
+        </span>
       </Container>
     </section>
   )

@@ -1,86 +1,74 @@
 import { Link } from 'react-router-dom'
 import Container from '../ui/Container'
-import { RoofMark } from '../ui/Logo'
+import { Wordmark } from '../ui/Logo'
 import { BOOKING_PATH, NAV_LINKS } from '../../data/navigation'
 import { BRAND, CONTACTS, GREETINGS, HOURS, LOCATION, SOCIAL } from '../../data/site'
 import { whatsappUrl } from '../../lib/whatsapp'
 
+const linkClass = 'transition-colors duration-300 hover:text-teal-300'
+
 function FooterColumn({ title, children }) {
   return (
     <div>
-      <h3 className="eyebrow text-amber-400">{title}</h3>
-      <div className="mt-4 space-y-2 text-[15px] leading-relaxed text-paper-200/80">{children}</div>
+      <h3 className="label text-teal-300">{title}</h3>
+      <div className="mt-5 space-y-2 text-[0.9375rem] leading-relaxed text-bone-200/70">{children}</div>
     </div>
   )
 }
-
-const linkClass = 'block transition-colors hover:text-amber-400'
 
 export default function Footer() {
   const year = new Date().getFullYear()
 
   return (
-    <footer className="overflow-hidden bg-harbor-900 text-paper-50">
-      <Container className="pt-16 pb-8">
-        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-4">
-          <div>
-            <RoofMark className="h-9 w-9 text-amber-400" />
-            <p className="mt-5 max-w-[16rem] font-display text-2xl leading-tight">{BRAND.tagline}.</p>
-          </div>
+    <footer className="bg-slate-950 text-bone-50">
+      <Container className="pt-24 pb-10">
+        <div className="flex flex-col items-center text-center">
+          <Wordmark size="lg" />
+          <p className="mt-8 font-serif text-xl italic text-bone-200/80">{BRAND.tagline}.</p>
+        </div>
 
-          <FooterColumn title="Halaman">
-            {[...NAV_LINKS.filter((link) => !link.to.includes('#')), { to: BOOKING_PATH, label: 'Reservasi' }].map(
-              (link) => (
-                <Link key={link.to} to={link.to} className={linkClass}>
-                  {link.label}
-                </Link>
-              ),
-            )}
-          </FooterColumn>
-
+        <div className="mt-20 grid gap-12 border-t border-bone-50/10 pt-14 text-center sm:grid-cols-3 sm:text-left">
           <FooterColumn title="Alamat">
             <p>
-              {LOCATION.street}
+              {LOCATION.street}, {LOCATION.area}
               <br />
-              {LOCATION.area}, {LOCATION.district}
+              {LOCATION.district}
               <br />
               {LOCATION.province}
             </p>
-            <p className="pt-2">
+          </FooterColumn>
+
+          <FooterColumn title="Kontak">
+            <a href={whatsappUrl(CONTACTS.reservation.wa, GREETINGS.home)} target="_blank" rel="noreferrer" className={`block ${linkClass}`}>
+              Reservasi · {CONTACTS.reservation.label}
+            </a>
+            <a href={whatsappUrl(CONTACTS.coffee.wa, GREETINGS.coffee)} target="_blank" rel="noreferrer" className={`block ${linkClass}`}>
+              Coffee · {CONTACTS.coffee.label}
+            </a>
+            <a href={SOCIAL.instagram.url} target="_blank" rel="noreferrer" className={`block ${linkClass}`}>
+              @{SOCIAL.instagram.handle}
+            </a>
+          </FooterColumn>
+
+          <FooterColumn title="Jam">
+            <p>
               Check-in {HOURS.checkIn} · Check-out {HOURS.checkOut}
               <br />
               Coffee {HOURS.coffeeOpen}–{HOURS.coffeeClose} {HOURS.timezone}
             </p>
-          </FooterColumn>
-
-          <FooterColumn title="Hubungi">
-            <a href={whatsappUrl(CONTACTS.reservation.wa, GREETINGS.home)} target="_blank" rel="noreferrer" className={linkClass}>
-              WA {CONTACTS.reservation.label}
-            </a>
-            <a href={whatsappUrl(CONTACTS.coffee.wa, GREETINGS.coffee)} target="_blank" rel="noreferrer" className={linkClass}>
-              Coffee {CONTACTS.coffee.label}
-            </a>
-            <a href={SOCIAL.instagram.url} target="_blank" rel="noreferrer" className={linkClass}>
-              @{SOCIAL.instagram.handle}
-            </a>
+            <nav aria-label="Navigasi footer" className="flex justify-center gap-6 pt-4 sm:justify-start">
+              {[...NAV_LINKS, { to: BOOKING_PATH, label: 'Reservasi' }].map((link) => (
+                <Link key={link.to} to={link.to} className={`label ${linkClass}`}>
+                  {link.label}
+                </Link>
+              ))}
+            </nav>
           </FooterColumn>
         </div>
 
-        <p
-          aria-hidden
-          className="mt-16 select-none font-display text-[clamp(4.5rem,21vw,18rem)] leading-[0.8] tracking-tight text-harbor-700"
-        >
-          Chasara
+        <p className="label mt-16 text-center text-[0.625rem] text-bone-200/40">
+          © {year} {BRAND.name} · {LOCATION.city}
         </p>
-
-        <div className="eyebrow mt-6 flex flex-col justify-between gap-2 border-t border-paper-50/10 pt-6 text-[10px] text-paper-200/50 sm:flex-row">
-          <span>
-            © {year} {BRAND.name}
-          </span>
-          <span>
-            {LOCATION.city}, {LOCATION.province}
-          </span>
-        </div>
       </Container>
     </footer>
   )

@@ -3,39 +3,35 @@ import { formatRupiah } from '../../lib/format'
 
 function Row({ label, value }) {
   return (
-    <div className="flex justify-between gap-4 py-2">
-      <dt className="text-ink-500">{label}</dt>
-      <dd className="text-right">{value}</dd>
+    <div className="flex items-baseline justify-between gap-4 border-b border-slate-900/10 py-4">
+      <dt className="label text-mist-600">{label}</dt>
+      <dd className="text-slate-800">{value}</dd>
     </div>
   )
 }
 
-/** Ringkasan reservasi bergaya struk/tiket. */
+/** Ringkasan reservasi yang ikut berubah saat form diisi. */
 export default function BookingSummary({ room, form, nights, total }) {
   return (
-    <div className="bg-paper-50 font-mono text-[13px] text-ink-900 shadow-[8px_8px_0_0_var(--color-harbor-800)]">
-      <div className="bg-harbor-800 px-6 py-4 text-paper-50">
-        <p className="eyebrow text-amber-400">Ringkasan</p>
-        <p className="mt-1 font-display text-2xl">{room?.name ?? 'Pilih kamar'}</p>
-      </div>
+    <div className="bg-bone-50 p-8 lg:p-10">
+      <p className="label text-teal-700">Ringkasan</p>
+      <h2 className="mt-4 text-3xl">{room?.name ?? 'Pilih kamar'}</h2>
 
-      <dl className="px-6 py-4">
+      <dl className="mt-8 border-t border-slate-900/10">
         <Row label="Check-in" value={formatShortDate(form.checkIn)} />
         <Row label="Check-out" value={formatShortDate(form.checkOut)} />
-        <Row label="Malam" value={nights || '—'} />
-        <Row label="Tamu" value={form.guests || '—'} />
+        <Row label="Durasi" value={nights ? `${nights} malam` : '—'} />
+        <Row label="Tamu" value={form.guests ? `${form.guests} orang` : '—'} />
         <Row label="Per malam" value={room ? formatRupiah(room.price) : '—'} />
       </dl>
 
-      <div className="mx-6 border-t-2 border-dashed border-ink-900/25" />
+      <div className="mt-8 flex items-baseline justify-between">
+        <span className="label text-slate-700">Estimasi total</span>
+        <span className="font-serif text-3xl">{total > 0 ? formatRupiah(total) : '—'}</span>
+      </div>
 
-      <dl className="flex items-baseline justify-between px-6 py-5">
-        <dt className="eyebrow text-ink-500">Estimasi</dt>
-        <dd className="font-display text-3xl">{total > 0 ? formatRupiah(total) : '—'}</dd>
-      </dl>
-
-      <p className="border-t border-ink-900/10 px-6 py-4 font-sans text-xs leading-relaxed text-ink-500">
-        Harga final dikonfirmasi lewat WhatsApp. Early check-in sedang gratis (promo).
+      <p className="mt-8 text-sm italic leading-relaxed text-mist-600">
+        Harga final dikonfirmasi melalui WhatsApp. Early check-in saat ini tanpa biaya.
       </p>
     </div>
   )

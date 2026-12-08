@@ -1,30 +1,28 @@
 import { formatThousands } from '../../lib/format'
 import { cx } from '../../lib/cx'
 
-/** Satu baris menu gaya cetak: nama ····· harga (dalam ribu). */
-function MenuRow({ item }) {
-  return (
-    <li className="py-2.5">
-      <div className="flex items-baseline gap-3">
-        <span className="text-[17px] text-paper-50">
-          {item.name}
-          {item.signature && (
-            <span className="eyebrow ml-2 align-middle text-[9px] text-amber-400">★ Andalan</span>
-          )}
-        </span>
-        <span aria-hidden className="min-w-6 flex-1 translate-y-[-4px] border-b border-dotted border-paper-50/25" />
-        <span className="font-mono text-sm text-amber-400 tabular-nums">{formatThousands(item.price)}</span>
-      </div>
-      {item.desc && <p className="mt-0.5 text-sm text-paper-200/55">{item.desc}</p>}
-    </li>
-  )
+const TONES = {
+  light: { name: 'text-slate-900', desc: 'text-mist-600', price: 'text-slate-700', rule: 'border-slate-900/10', mark: 'text-teal-700' },
+  dark: { name: 'text-bone-50', desc: 'text-bone-200/55', price: 'text-bone-200/90', rule: 'border-bone-50/10', mark: 'text-teal-300' },
 }
 
-export default function MenuList({ items, className }) {
+/** Daftar menu bergaya restoran: nama & deskripsi miring, harga di kanan. */
+export default function MenuList({ items, tone = 'light', className }) {
+  const t = TONES[tone]
+
   return (
-    <ul className={cx('divide-y divide-paper-50/10', className)}>
+    <ul className={className}>
       {items.map((item) => (
-        <MenuRow key={item.name} item={item} />
+        <li key={item.name} className={cx('flex items-baseline justify-between gap-6 border-b py-4', t.rule)}>
+          <div>
+            <p className={cx('font-serif text-xl', t.name)}>
+              {item.name}
+              {item.signature && <span className={cx('label ml-3 align-middle text-[0.5625rem]', t.mark)}>Signature</span>}
+            </p>
+            {item.desc && <p className={cx('mt-1 text-sm italic', t.desc)}>{item.desc}</p>}
+          </div>
+          <span className={cx('shrink-0 tabular-nums', t.price)}>{formatThousands(item.price)}</span>
+        </li>
       ))}
     </ul>
   )
