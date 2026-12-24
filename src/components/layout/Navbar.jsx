@@ -4,9 +4,7 @@ import { Menu, X } from 'lucide-react'
 import Button from '../ui/Button'
 import Container from '../ui/Container'
 import { Wordmark } from '../ui/Logo'
-import { useSky } from '../../features/sky/useSky'
 import { useLockBodyScroll } from '../../hooks/useLockBodyScroll'
-import { useScrolled } from '../../hooks/useScrolled'
 import { BOOKING_PATH, NAV_LINKS } from '../../data/navigation'
 import { cx } from '../../lib/cx'
 
@@ -33,19 +31,12 @@ function MobileMenu({ open }) {
 export default function Navbar() {
   const [open, setOpen] = useState(false)
   const { pathname } = useLocation()
-  const { sky } = useSky()
-  const scrolled = useScrolled()
 
   useLockBodyScroll(open)
   useEffect(() => setOpen(false), [pathname])
 
-  const onSky = !scrolled && !open
-
   return (
-    <header
-      className={cx('fixed inset-x-0 top-0 z-50 border-b transition-colors duration-200', onSky ? 'border-transparent' : 'border-batu-200 bg-white text-laut-900')}
-      style={onSky ? { color: sky.ink } : undefined}
-    >
+    <header className="sticky top-0 z-50 border-b border-batu-200 bg-white text-laut-900">
       <Container className="flex h-18 items-center justify-between gap-6">
         <Link to="/" aria-label="Chasara Home & Coffee, ke beranda">
           <Wordmark />

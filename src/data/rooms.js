@@ -30,9 +30,9 @@ export const rooms = [
 ]
 
 export const roomGallery = [
-  { src: '/images/room-01.webp', alt: 'Double bed Deluxe Room dengan lukisan di dinding' },
-  { src: '/images/room-06.webp', alt: 'TV, meja, dan kulkas mini di seberang tempat tidur' },
   { src: '/images/hero-headboard.webp', alt: 'Headboard beludru dengan lampu hangat di belakangnya' },
+  { src: '/images/room-06.webp', alt: 'TV, meja, dan kulkas mini di seberang tempat tidur' },
+  { src: '/images/room-01.webp', alt: 'Double bed Deluxe Room dengan lukisan di dinding' },
   { src: '/images/bath-02.webp', alt: 'Wastafel dan cermin kamar mandi' },
   { src: '/images/room-04.webp', alt: 'Meja panjang dan AC di Deluxe Room' },
   { src: '/images/desk.webp', alt: 'Lemari, cermin, dan meja kerja' },

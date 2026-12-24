@@ -3,8 +3,7 @@
 /* ============================================================
    CHASARA: "Lantai 3"
    Warna diambil dari rooftop-nya: laut, railing kaca, meja kayu,
-   lantai batu alam, dan lampu. Langit dihitung per jam di
-   src/features/sky.
+   lantai batu alam, dan lampu. Gambar selalu foto asli, bukan ilustrasi.
    ============================================================ */
 @theme {
   --color-laut-950: #061c27;
@@ -64,50 +63,6 @@
     outline: 3px solid var(--color-kayu-500);
     outline-offset: 3px;
   }
-}
-
-/* ---------- Penggeser jam di atas railing ---------- */
-.hour-slider {
-  appearance: none;
-  display: block;
-  width: 100%;
-  height: 44px;
-  background: transparent;
-  cursor: grab;
-}
-
-.hour-slider:active {
-  cursor: grabbing;
-}
-
-.hour-slider::-webkit-slider-runnable-track {
-  height: 10px;
-  border-radius: 5px;
-  background: linear-gradient(#dfe9eb, #8fa3a8);
-}
-
-.hour-slider::-moz-range-track {
-  height: 10px;
-  border-radius: 5px;
-  background: linear-gradient(#dfe9eb, #8fa3a8);
-}
-
-.hour-slider::-webkit-slider-thumb {
-  appearance: none;
-  width: 30px;
-  height: 30px;
-  margin-top: -10px;
-  border: 4px solid #fff;
-  border-radius: 50%;
-  background: var(--color-kayu-500);
-}
-
-.hour-slider::-moz-range-thumb {
-  width: 22px;
-  height: 22px;
-  border: 4px solid #fff;
-  border-radius: 50%;
-  background: var(--color-kayu-500);
 }
 
 @media (prefers-reduced-motion: reduce) {

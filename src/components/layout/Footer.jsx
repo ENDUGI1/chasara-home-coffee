@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import Container from '../ui/Container'
-import GlassBand from '../scene/GlassBand'
+import GlassBand from './GlassBand'
 import { BOOKING_PATH, NAV_LINKS } from '../../data/navigation'
 import { BRAND, CONTACTS, GREETINGS, HOURS, LOCATION, SOCIAL } from '../../data/site'
 import { whatsappUrl } from '../../lib/whatsapp'

@@ -93,13 +93,10 @@ Semua konten diambil dari file data — ubah di sana, bukan di komponen:
 
 > Peta Google Maps memakai pencarian alamat (`Jl. Kampung Pinisi, Klandasan`). Ganti dengan pin presisi bila perlu.
 
-**Desain "Lantai 3":** web ini adalah pemandangan dari rooftop Chasara. Warna diambil dari
-tempatnya: `laut`, `kaca` (railing), `kayu` (meja), `batu` (lantai), dan `lampu`. Judul memakai
+**Desain "Lantai 3":** warna diambil dari rooftop Chasara: `laut`, `kaca` (railing), `kayu` (meja), `batu` (lantai), dan `lampu`. Judul memakai
 **Krona One**, teks **Plus Jakarta Sans**. Token ada di `src/index.css` (`@theme`).
 
-- **Langit** mengikuti jam Balikpapan (WITA) dan bisa digeser pengunjung. Warna per jam ada di
-  `src/features/sky/keyframes.js`; `skyAt(jam)` menghitung nilai di antaranya, termasuk warna teks
-  yang tetap terbaca.
+- **Gambar** selalu foto asli Chasara, tidak ada ilustrasi. Hero memakai foto kamar (`HomeHero`).
 - **Galeri** disusun seperti lantai batu alam (`StonePaving`), **footer** memakai ukiran logo di
   railing kaca (`GlassBand`).
 
@@ -128,17 +125,16 @@ Skrip ini hanya merapikan warna, cahaya, noise, dan ketajaman; isi foto tidak di
 ```
 src/
 ├── data/            # konten statis (site, rooms, menu, navigation)
-├── lib/             # fungsi murni: color, format, dates, whatsapp, cx, supabase client
+├── lib/             # fungsi murni: format, dates, whatsapp, cx, supabase client
 ├── services/        # bookingRepository (akses Supabase)
 ├── features/
 │   ├── booking/     # validateBooking, bookingMessage (logika murni)
-│   └── sky/         # keyframes, skyAt, clock, dayAtChasara (murni) + SkyProvider, useSky
-├── hooks/           # useBookingForm, useBookingSubmit, useSunIntro, useScrolled, useLockBodyScroll
+│   └── hours/       # clock, coffeeHours (jam WITA, status buka)
+├── hooks/           # useBookingForm, useBookingSubmit, useWitaHour, useLockBodyScroll
 ├── components/
-│   ├── scene/       # SkyScene, Pinisi, GlassBand, HourSlider
 │   ├── ui/          # Button, Field, Photo, PhotoViewer, PageHeader, SectionHeading, ...
-│   ├── layout/      # Navbar, Footer, ScrollToTop
-│   ├── home/        # SkyHero, RoomFeature, RooftopFeature, StayInfo
+│   ├── layout/      # Navbar, Footer, GlassBand, ScrollToTop
+│   ├── home/        # HomeHero, RoomFeature, RooftopFeature, StayInfo
 │   ├── room/        # StonePaving, RoomDetails, FacilityList, StayPolicies, MonthlyStay, HouseRules
 │   ├── coffee/      # MenuList, OpenStatus, RooftopRental
 │   ├── booking/     # BookingForm, BookingSummary

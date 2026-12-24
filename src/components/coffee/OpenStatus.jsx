@@ -1,12 +1,11 @@
-import { useSky } from '../../features/sky/useSky'
-import { isCoffeeOpen } from '../../features/sky/dayAtChasara'
+import { isCoffeeOpen } from '../../features/hours/coffeeHours'
+import { useWitaHour } from '../../hooks/useWitaHour'
 import { COFFEE, HOURS } from '../../data/site'
 import { cx } from '../../lib/cx'
 
 /** Status buka/tutup coffee shop berdasarkan jam Balikpapan sekarang. */
 export default function OpenStatus({ className }) {
-  const { now } = useSky()
-  const open = isCoffeeOpen(now)
+  const open = isCoffeeOpen(useWitaHour())
 
   return (
     <p className={cx('flex items-center gap-3 font-medium', className)}>

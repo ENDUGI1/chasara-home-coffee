@@ -16,9 +16,11 @@ from PIL import Image, ImageFilter
 
 WIDTHS = {"": 1440, "-720": 720}
 LUMA = np.array([0.299, 0.587, 0.114])
-WHITE_TARGET = np.array([1.012, 1.0, 0.985])  # putih sedikit hangat, bukan kebiruan
+WHITE_TARGET = np.array([1.022, 0.994, 0.984])  # putih sedikit hangat, bukan kebiruan
 MAX_CAST_FIX = 0.12  # batas koreksi warna per kanal
-TARGET_MEDIAN = 0.60
+TARGET_MEDIAN = 0.74
+CLARITY = 0.35  # kontras lokal: lipatan sprei, serat kayu, beludru
+WARM_BOOST = 0.16  # saturasi tambahan khusus cahaya kuning/oranye
 
 
 def neutralize(rgb):
@@ -36,10 +38,26 @@ def neutralize(rgb):
 def balance_light(rgb):
     """Angkat foto yang gelap dengan gamma, lalu beri kontras tipis."""
     median = np.median(rgb @ LUMA)
-    gamma = np.clip(np.log(TARGET_MEDIAN) / np.log(max(median, 0.05)), 0.62, 1.05)
+    gamma = np.clip(np.log(TARGET_MEDIAN) / np.log(max(median, 0.05)), 0.62, 1.0)
     rgb = np.clip(rgb, 0, 1) ** gamma
     s_curve = rgb * rgb * (3 - 2 * rgb)
     return rgb * 0.82 + s_curve * 0.18
+
+
+def add_clarity(rgb):
+    """Tegaskan tekstur lewat kontras lokal, tanpa membuat area terang jadi gosong."""
+    luma = rgb @ LUMA
+    blurred = Image.fromarray((luma * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(22))
+    local = luma - np.asarray(blurred, dtype=np.float64) / 255
+    midtones = 1 - np.abs(2 * luma - 1) ** 2
+    return rgb + (np.clip(local, -0.12, 0.12) * CLARITY * midtones)[..., None]
+
+
+def warm_lamps(rgb):
+    """Hangatkan cahaya lampu; warna netral dan dingin dibiarkan."""
+    luma = (rgb @ LUMA)[..., None]
+    warmth = np.clip((rgb[..., :1] - rgb[..., 2:]) * 3, 0, 1)
+    return luma + (rgb - luma) * (1 + WARM_BOOST * warmth)
 
 
 def reduce_noise(image):
@@ -55,7 +73,8 @@ def reduce_noise(image):
 def polish(path):
     image = reduce_noise(Image.open(path).convert("RGB"))
     rgb = np.asarray(image, dtype=np.float64) / 255
-    rgb = balance_light(neutralize(rgb))
+    rgb = np.clip(balance_light(neutralize(rgb)), 0, 1)
+    rgb = warm_lamps(add_clarity(rgb))
     return Image.fromarray((np.clip(rgb, 0, 1) * 255).round().astype(np.uint8))
 
 
