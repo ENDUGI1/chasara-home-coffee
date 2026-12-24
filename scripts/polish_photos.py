@@ -20,10 +20,7 @@ LUMA = np.array([0.299, 0.587, 0.114])
 WHITE_TARGET = np.array([1.022, 0.994, 0.984])  # putih sedikit hangat, bukan kebiruan
 MAX_CAST_FIX = 0.12  # batas koreksi warna per kanal
 TARGET_MEDIAN = 0.74
-STONE_TARGET = np.array([1.03, 1.0, 0.97])
-CAST_STRENGTH = 0.7  # jangan 1.0: laut jadi pucat
-OUTDOOR_GAMMA = 1.12  # tahan langit supaya awan dan laut tetap kelihatan
-OUTDOOR_PREFIX = "rooftop"  # foto luar ruang dikoreksi dengan remove_blue_cast
+FINISHED_PREFIX = "rooftop"  # sudah dipoles di luar skrip ini; hanya diubah ukurannya
 CLARITY = 0.35  # kontras lokal: lipatan sprei, serat kayu, beludru
 WARM_BOOST = 0.16  # saturasi tambahan khusus cahaya kuning/oranye
 
@@ -40,32 +37,13 @@ def neutralize(rgb):
     return rgb * np.clip(gain, 1 - MAX_CAST_FIX, 1 + MAX_CAST_FIX)
 
 
-def remove_blue_cast(rgb):
-    """Buang semburat biru foto luar ruang; lantai batu abu-abu jadi acuan netral.
-
-    Memakai gamma per kanal supaya langit putih dan bayangan hitam tidak ikut bergeser.
-    """
-    floor = rgb[int(len(rgb) * 0.6) :].reshape(-1, 3)
-    chroma = floor.max(axis=1) - floor.min(axis=1)
-    luma = floor @ LUMA
-    stones = floor[(chroma < 0.22) & (luma > 0.2) & (luma < 0.7) & (floor[:, 2] >= floor[:, 0])]
-    if len(stones) < 1000:
-        return rgb
-    channels = np.median(stones, axis=0)
-    gamma = np.log(channels @ LUMA * STONE_TARGET) / np.log(channels)
-    return np.clip(rgb, 1e-4, 1) ** (1 + (gamma - 1) * CAST_STRENGTH)
-
-
-def add_contrast(rgb):
-    s_curve = rgb * rgb * (3 - 2 * rgb)
-    return rgb * 0.82 + s_curve * 0.18
-
-
 def balance_light(rgb):
     """Angkat foto yang gelap dengan gamma, lalu beri kontras tipis."""
     median = np.median(rgb @ LUMA)
     gamma = np.clip(np.log(TARGET_MEDIAN) / np.log(max(median, 0.05)), 0.62, 1.0)
-    return add_contrast(np.clip(rgb, 0, 1) ** gamma)
+    rgb = np.clip(rgb, 0, 1) ** gamma
+    s_curve = rgb * rgb * (3 - 2 * rgb)
+    return rgb * 0.82 + s_curve * 0.18
 
 
 def add_clarity(rgb):
@@ -95,13 +73,11 @@ def reduce_noise(image):
 
 
 def polish(path):
+    if path.stem.startswith(FINISHED_PREFIX):
+        return Image.open(path).convert("RGB")
     image = reduce_noise(Image.open(path).convert("RGB"))
     rgb = np.asarray(image, dtype=np.float64) / 255
-    if path.stem.startswith(OUTDOOR_PREFIX):
-        rgb = add_contrast(remove_blue_cast(rgb) ** OUTDOOR_GAMMA)
-    else:
-        rgb = balance_light(neutralize(rgb))
-    rgb = np.clip(rgb, 0, 1)
+    rgb = np.clip(balance_light(neutralize(rgb)), 0, 1)
     rgb = warm_lamps(add_clarity(rgb))
     return Image.fromarray((np.clip(rgb, 0, 1) * 255).round().astype(np.uint8))
 

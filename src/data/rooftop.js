@@ -1,4 +1,4 @@
-// Foto rooftop Chasara, diambil dari video di Instagram @guesthouse_chasara.
+// Foto rooftop Chasara: dari video Instagram @guesthouse_chasara, diperjelas dengan AI.
 export const ROOFTOP_PHOTOS = {
   sea: { src: '/images/rooftop-01.webp', alt: 'Meja kayu di rooftop Chasara dengan laut lepas di belakangnya' },
   counter: { src: '/images/rooftop-02.webp', alt: 'Meja panjang di tepi rooftop, railing kaca berlogo Chasara menghadap laut' },

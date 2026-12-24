@@ -97,12 +97,13 @@ Semua konten diambil dari file data — ubah di sana, bukan di komponen:
 **Krona One**, teks **Plus Jakarta Sans**. Token ada di `src/index.css` (`@theme`).
 
 - **Gambar** selalu foto asli Chasara, tidak ada ilustrasi. Foto rooftop
-  (`src/data/rooftop.js`) diambil dari video Instagram client; ganti dengan foto asli kalau sudah ada.
+  (`src/data/rooftop.js`) diambil dari video Instagram client
+  dan diperjelas dengan AI; ganti dengan foto asli kalau sudah ada.
 - **Galeri** disusun seperti lantai batu alam (`StonePaving`), **footer** memakai ukiran logo di
   railing kaca (`GlassBand`).
 
 **Foto:** `public/images/` berisi WebP 1440px dan 720px (`-720`). Untuk foto baru, taruh JPEG/PNG asli
-di `sumber/foto/` (awali nama foto luar ruang dengan `rooftop`) lalu jalankan (butuh `pip install pillow numpy`):
+di `sumber/foto/` (foto berawalan `rooftop` tidak dipoles lagi, hanya diubah ukurannya) lalu jalankan (butuh `pip install pillow numpy`):
 
 ```bash
 python scripts/polish_photos.py sumber/foto public/images
