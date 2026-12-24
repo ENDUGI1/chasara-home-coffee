@@ -96,12 +96,13 @@ Semua konten diambil dari file data — ubah di sana, bukan di komponen:
 **Desain "Lantai 3":** warna diambil dari rooftop Chasara: `laut`, `kaca` (railing), `kayu` (meja), `batu` (lantai), dan `lampu`. Judul memakai
 **Krona One**, teks **Plus Jakarta Sans**. Token ada di `src/index.css` (`@theme`).
 
-- **Gambar** selalu foto asli Chasara, tidak ada ilustrasi. Hero memakai foto kamar (`HomeHero`).
+- **Gambar** selalu foto asli Chasara, tidak ada ilustrasi. Foto rooftop
+  (`src/data/rooftop.js`) diambil dari video Instagram client; ganti dengan foto asli kalau sudah ada.
 - **Galeri** disusun seperti lantai batu alam (`StonePaving`), **footer** memakai ukiran logo di
   railing kaca (`GlassBand`).
 
-**Foto:** `public/images/` berisi WebP 1440px dan 720px (`-720`). Untuk foto baru, taruh JPEG asli
-di `sumber/foto/` lalu jalankan (butuh `pip install pillow numpy`):
+**Foto:** `public/images/` berisi WebP 1440px dan 720px (`-720`). Untuk foto baru, taruh JPEG/PNG asli
+di `sumber/foto/` (awali nama foto luar ruang dengan `rooftop`) lalu jalankan (butuh `pip install pillow numpy`):
 
 ```bash
 python scripts/polish_photos.py sumber/foto public/images
@@ -124,7 +125,7 @@ Skrip ini hanya merapikan warna, cahaya, noise, dan ketajaman; isi foto tidak di
 
 ```
 src/
-├── data/            # konten statis (site, rooms, menu, navigation)
+├── data/            # konten statis (site, rooms, rooftop, menu, navigation)
 ├── lib/             # fungsi murni: format, dates, whatsapp, cx, supabase client
 ├── services/        # bookingRepository (akses Supabase)
 ├── features/
@@ -132,7 +133,7 @@ src/
 │   └── hours/       # clock, coffeeHours (jam WITA, status buka)
 ├── hooks/           # useBookingForm, useBookingSubmit, useWitaHour, useLockBodyScroll
 ├── components/
-│   ├── ui/          # Button, Field, Photo, PhotoViewer, PageHeader, SectionHeading, ...
+│   ├── ui/          # Button, Field, Photo, PhotoSplit, PhotoViewer, PageHeader, SectionHeading, ...
 │   ├── layout/      # Navbar, Footer, GlassBand, ScrollToTop
 │   ├── home/        # HomeHero, RoomFeature, RooftopFeature, StayInfo
 │   ├── room/        # StonePaving, RoomDetails, FacilityList, StayPolicies, MonthlyStay, HouseRules

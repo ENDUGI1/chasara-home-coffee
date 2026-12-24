@@ -4,6 +4,7 @@ import MenuList from '../components/coffee/MenuList'
 import OpenStatus from '../components/coffee/OpenStatus'
 import RooftopRental from '../components/coffee/RooftopRental'
 import { menu } from '../data/menu'
+import { ROOFTOP_PHOTOS } from '../data/rooftop'
 import { BRAND, COFFEE } from '../data/site'
 
 export default function Coffee() {
@@ -12,6 +13,7 @@ export default function Coffee() {
       <PageHeader
         title={BRAND.coffee}
         lead={`Kopi, minuman dingin, dan gorengan di rooftop ${COFFEE.floor}, sambil lihat laut.`}
+        photo={ROOFTOP_PHOTOS.counter}
       >
         <OpenStatus />
       </PageHeader>
