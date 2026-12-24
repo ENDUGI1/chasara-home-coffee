@@ -4,8 +4,8 @@ const rupiahFormatter = new Intl.NumberFormat('id-ID', {
   maximumFractionDigits: 0,
 })
 
-/** 300000 → "Rp 300.000" */
-export const formatRupiah = (value) => rupiahFormatter.format(value)
+/** 300000 → "Rp300.000" */
+export const formatRupiah = (value) => rupiahFormatter.format(value).replace(/\s/g, '')
 
-/** 300000 → "300" (untuk papan menu/label harga "dalam ribu") */
-export const formatThousands = (value) => String(Math.round(value / 1000))
+/** 18000 → "18rb" (harga di daftar menu) */
+export const formatShortPrice = (value) => `${Math.round(value / 1000)}rb`

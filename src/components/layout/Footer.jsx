@@ -1,75 +1,56 @@
 import { Link } from 'react-router-dom'
 import Container from '../ui/Container'
-import { Wordmark } from '../ui/Logo'
+import GlassBand from '../scene/GlassBand'
 import { BOOKING_PATH, NAV_LINKS } from '../../data/navigation'
 import { BRAND, CONTACTS, GREETINGS, HOURS, LOCATION, SOCIAL } from '../../data/site'
 import { whatsappUrl } from '../../lib/whatsapp'
 
-const linkClass = 'transition-colors duration-300 hover:text-teal-300'
+const linkClass = 'underline-offset-4 hover:underline'
 
-function FooterColumn({ title, children }) {
-  return (
-    <div>
-      <h3 className="label text-teal-300">{title}</h3>
-      <div className="mt-5 space-y-2 text-[0.9375rem] leading-relaxed text-bone-200/70">{children}</div>
-    </div>
-  )
-}
+const CONTACT_LINKS = [
+  { label: `Kamar: ${CONTACTS.reservation.label}`, href: whatsappUrl(CONTACTS.reservation.wa, GREETINGS.home) },
+  { label: `Kopi & rooftop: ${CONTACTS.coffee.label}`, href: whatsappUrl(CONTACTS.coffee.wa, GREETINGS.coffee) },
+  { label: `Instagram: @${SOCIAL.instagram.handle}`, href: SOCIAL.instagram.url },
+]
 
 export default function Footer() {
-  const year = new Date().getFullYear()
-
   return (
-    <footer className="bg-slate-950 text-bone-50">
-      <Container className="pt-24 pb-10">
-        <div className="flex flex-col items-center text-center">
-          <Wordmark size="lg" />
-          <p className="mt-8 font-serif text-xl italic text-bone-200/80">{BRAND.tagline}.</p>
-        </div>
-
-        <div className="mt-20 grid gap-12 border-t border-bone-50/10 pt-14 text-center sm:grid-cols-3 sm:text-left">
-          <FooterColumn title="Alamat">
-            <p>
-              {LOCATION.street}, {LOCATION.area}
-              <br />
-              {LOCATION.district}
-              <br />
-              {LOCATION.province}
-            </p>
-          </FooterColumn>
-
-          <FooterColumn title="Kontak">
-            <a href={whatsappUrl(CONTACTS.reservation.wa, GREETINGS.home)} target="_blank" rel="noreferrer" className={`block ${linkClass}`}>
-              Reservasi · {CONTACTS.reservation.label}
-            </a>
-            <a href={whatsappUrl(CONTACTS.coffee.wa, GREETINGS.coffee)} target="_blank" rel="noreferrer" className={`block ${linkClass}`}>
-              Coffee · {CONTACTS.coffee.label}
-            </a>
-            <a href={SOCIAL.instagram.url} target="_blank" rel="noreferrer" className={`block ${linkClass}`}>
-              @{SOCIAL.instagram.handle}
-            </a>
-          </FooterColumn>
-
-          <FooterColumn title="Jam">
-            <p>
-              Check-in {HOURS.checkIn} · Check-out {HOURS.checkOut}
-              <br />
-              Coffee {HOURS.coffeeOpen}–{HOURS.coffeeClose} {HOURS.timezone}
-            </p>
-            <nav aria-label="Navigasi footer" className="flex justify-center gap-6 pt-4 sm:justify-start">
-              {[...NAV_LINKS, { to: BOOKING_PATH, label: 'Reservasi' }].map((link) => (
-                <Link key={link.to} to={link.to} className={`label ${linkClass}`}>
+    <footer>
+      <GlassBand className="border-t-8 border-batu-400 bg-kaca-300 py-6 text-laut-700/45" />
+      <div className="bg-laut-900 text-white">
+        <Container className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
+          <p className="font-display text-lg leading-snug tracking-tight">{BRAND.name}</p>
+          <address className="not-italic text-kaca-200">
+            {LOCATION.street}, {LOCATION.area}
+            <br />
+            {LOCATION.district}, {LOCATION.province}
+          </address>
+          <ul className="space-y-1.5 text-kaca-200">
+            {CONTACT_LINKS.map((link) => (
+              <li key={link.href}>
+                <a href={link.href} target="_blank" rel="noreferrer" className={linkClass}>
                   {link.label}
-                </Link>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <nav aria-label="Menu bawah">
+            <ul className="space-y-1.5 text-kaca-200">
+              {[...NAV_LINKS, { to: BOOKING_PATH, label: 'Pesan kamar' }].map((link) => (
+                <li key={link.to}>
+                  <Link to={link.to} className={linkClass}>
+                    {link.label}
+                  </Link>
+                </li>
               ))}
-            </nav>
-          </FooterColumn>
-        </div>
-
-        <p className="label mt-16 text-center text-[0.625rem] text-bone-200/40">
-          © {year} {BRAND.name} · {LOCATION.city}
-        </p>
-      </Container>
+            </ul>
+          </nav>
+          <p className="text-[0.9375rem] text-kaca-200 sm:col-span-2 lg:col-span-4">
+            Kopi buka setiap hari jam {HOURS.coffeeOpen}–{HOURS.coffeeClose} {HOURS.timezone}. © {new Date().getFullYear()}{' '}
+            {BRAND.name}.
+          </p>
+        </Container>
+      </div>
     </footer>
   )
 }

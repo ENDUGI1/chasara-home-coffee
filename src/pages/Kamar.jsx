@@ -1,115 +1,64 @@
-import Container from '../components/ui/Container'
-import Reveal from '../components/ui/Reveal'
 import Button from '../components/ui/Button'
+import Container from '../components/ui/Container'
 import PageHeader from '../components/ui/PageHeader'
 import SectionHeading from '../components/ui/SectionHeading'
-import PriceTag from '../components/room/PriceTag'
-import RoomDetails from '../components/room/RoomDetails'
 import FacilityList from '../components/room/FacilityList'
-import RoomGallery from '../components/room/RoomGallery'
-import StayPolicies from '../components/room/StayPolicies'
 import HouseRules from '../components/room/HouseRules'
-import ClosingCta from '../components/shared/ClosingCta'
+import MonthlyStay from '../components/room/MonthlyStay'
+import RoomDetails from '../components/room/RoomDetails'
+import StayPolicies from '../components/room/StayPolicies'
+import StonePaving from '../components/room/StonePaving'
+import LocationCta from '../components/shared/LocationCta'
 import { BOOKING_PATH } from '../data/navigation'
 import { DEFAULT_ROOM, roomGallery } from '../data/rooms'
+import { formatRupiah } from '../lib/format'
 
 export default function Kamar() {
   const room = DEFAULT_ROOM
 
   return (
     <>
-      <PageHeader
-        image="/images/room-02.jpeg"
-        label="Kamar · Chasara Home"
-        title={
-          <>
-            Deluxe <em>Room</em>
-          </>
-        }
-        lead={room.description}
-      />
+      <PageHeader title={room.name} lead={room.description} />
 
-      <section className="py-28 lg:py-36">
-        <Container className="grid gap-14 lg:grid-cols-12 lg:gap-20">
-          <Reveal className="lg:col-span-5">
-            <SectionHeading
-              label="Tentang kamar"
-              title={
-                <>
-                  Tenang, bersih, <em>hangat</em>
-                </>
-              }
-            />
-          </Reveal>
-          <Reveal delay={150} className="lg:col-span-6 lg:col-start-7">
+      <section className="py-16 lg:py-24">
+        <Container>
+          <div className="flex flex-wrap items-end justify-between gap-x-16 gap-y-8">
+            <div>
+              <p className="font-display text-4xl tracking-tight">{formatRupiah(room.price)}</p>
+              <p className="mt-1 text-batu-600">per malam, harga nett</p>
+              <Button to={`${BOOKING_PATH}?kamar=${room.id}`} className="mt-6">
+                Pesan kamar
+              </Button>
+            </div>
             <RoomDetails room={room} />
-            <PriceTag price={room.price} note={room.priceNote} className="mt-10" />
-            <Button to={`${BOOKING_PATH}?kamar=${room.id}`} className="mt-10">
-              Reservasi {room.name}
-            </Button>
-          </Reveal>
+          </div>
+          <StonePaving images={roomGallery} className="mt-12" />
         </Container>
       </section>
 
-      <section className="pb-28 lg:pb-36">
+      <section id="fasilitas" className="scroll-mt-20 pb-16 lg:pb-24">
         <Container>
-          <RoomGallery images={roomGallery} />
+          <SectionHeading title="Yang ada di kamar" />
+          <FacilityList items={room.facilities} className="mt-10" />
         </Container>
       </section>
 
-      <section id="fasilitas" className="scroll-mt-20 bg-bone-50 py-28 lg:py-36">
+      <section className="pb-16 lg:pb-24">
         <Container>
-          <SectionHeading
-            align="center"
-            label="Fasilitas"
-            title={
-              <>
-                Di dalam <em>kamar</em>
-              </>
-            }
-          />
-          <Reveal className="mt-16">
-            <FacilityList items={room.facilities} />
-          </Reveal>
+          <SectionHeading title="Jam datang dan pulang" />
+          <StayPolicies className="mt-10" />
+          <MonthlyStay className="mt-14" />
         </Container>
       </section>
 
-      <section className="py-28 lg:py-36">
-        <Container>
-          <SectionHeading
-            align="center"
-            label="Jam & layanan tambahan"
-            title={
-              <>
-                Datang lebih awal, <em>pulang lebih santai</em>
-              </>
-            }
-          />
-          <Reveal className="mt-16">
-            <StayPolicies />
-          </Reveal>
+      <section id="aturan" className="scroll-mt-20 bg-laut-900 py-16 text-white lg:py-24">
+        <Container className="grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-16">
+          <SectionHeading title="Aturan menginap" />
+          <HouseRules />
         </Container>
       </section>
 
-      <section id="aturan" className="scroll-mt-20 bg-slate-900 py-28 text-bone-50 lg:py-36">
-        <Container className="grid gap-14 lg:grid-cols-12 lg:gap-20">
-          <SectionHeading
-            className="lg:col-span-4"
-            tone="dark"
-            label="Aturan menginap"
-            title={
-              <>
-                Demi kenyamanan <em className="text-teal-200">bersama</em>
-              </>
-            }
-          />
-          <Reveal className="lg:col-span-8">
-            <HouseRules />
-          </Reveal>
-        </Container>
-      </section>
-
-      <ClosingCta image="/images/pillows.jpeg" />
+      <LocationCta />
     </>
   )
 }

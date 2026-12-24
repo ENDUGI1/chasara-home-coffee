@@ -15,9 +15,9 @@ export default function BookingForm({ form, errors, limits, room, onChange, onSu
   })
 
   return (
-    <form onSubmit={onSubmit} noValidate className="grid gap-x-10 gap-y-10 sm:grid-cols-2">
+    <form onSubmit={onSubmit} noValidate className="grid gap-6 sm:grid-cols-2">
       <Field id="name" label="Nama lengkap" error={errors.name} className="sm:col-span-2">
-        <input type="text" autoComplete="name" placeholder="Sesuai KTP/paspor" {...bind('name')} />
+        <input type="text" autoComplete="name" placeholder="Sesuai KTP atau paspor" {...bind('name')} />
       </Field>
 
       <Field id="phone" label="Nomor WhatsApp" error={errors.phone} className="sm:col-span-2">
@@ -29,7 +29,7 @@ export default function BookingForm({ form, errors, limits, room, onChange, onSu
           {rooms.length > 1 && <option value="">Pilih tipe kamar</option>}
           {rooms.map((option) => (
             <option key={option.id} value={option.id} disabled={!option.available}>
-              {option.name} · {formatRupiah(option.price)} / malam
+              {option.name}, {formatRupiah(option.price)} per malam
               {option.available ? '' : ' (penuh)'}
             </option>
           ))}
@@ -55,21 +55,21 @@ export default function BookingForm({ form, errors, limits, room, onChange, onSu
       </Field>
 
       <Field id="notes" label="Catatan" optional className="sm:col-span-2">
-        <textarea rows={2} placeholder="Perkiraan jam kedatangan, permintaan early check-in, dll." {...bind('notes')} />
+        <textarea rows={2} placeholder="Misalnya jam datang, atau mau early check-in" {...bind('notes')} />
       </Field>
 
       <div className="sm:col-span-2">
         {submitError && (
-          <p role="alert" className="mb-6 border-l-2 border-red-800/60 bg-bone-50 px-5 py-4 text-sm text-red-900">
+          <p role="alert" className="mb-6 rounded-control bg-red-50 px-5 py-4 text-red-900">
             {submitError}
           </p>
         )}
         <Button type="submit" disabled={submitting} className="w-full sm:w-auto">
-          {submitting && <Loader2 aria-hidden className="h-4 w-4 animate-spin" strokeWidth={1.5} />}
-          {submitting ? 'Menyimpan…' : 'Kirim & konfirmasi via WhatsApp'}
+          {submitting && <Loader2 aria-hidden className="h-4 w-4 animate-spin" />}
+          {submitting ? 'Menyimpan…' : 'Pesan lewat WhatsApp'}
         </Button>
-        <p className="mt-5 text-sm text-mist-600">
-          WhatsApp akan terbuka dengan pesan reservasi yang sudah tersusun.
+        <p className="mt-4 text-batu-600">
+          WhatsApp akan terbuka dengan pesan yang sudah tersusun, kamu tinggal kirim.
         </p>
       </div>
     </form>

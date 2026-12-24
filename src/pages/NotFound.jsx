@@ -1,20 +1,10 @@
-import PageHeader from '../components/ui/PageHeader'
 import Button from '../components/ui/Button'
+import PageHeader from '../components/ui/PageHeader'
 
 export default function NotFound() {
   return (
-    <div className="pb-28">
-      <PageHeader
-        label="404"
-        title={
-          <>
-            Halaman <em>tidak ditemukan</em>
-          </>
-        }
-        lead="Mungkin tautannya sudah berubah. Mari kembali ke beranda."
-      >
-        <Button to="/">Kembali ke beranda</Button>
-      </PageHeader>
-    </div>
+    <PageHeader title="Halaman ini tidak ada" lead="Tautannya mungkin salah ketik atau sudah dipindah.">
+      <Button to="/">Kembali ke beranda</Button>
+    </PageHeader>
   )
 }

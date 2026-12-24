@@ -93,10 +93,24 @@ Semua konten diambil dari file data — ubah di sana, bukan di komponen:
 
 > Peta Google Maps memakai pencarian alamat (`Jl. Kampung Pinisi, Klandasan`). Ganti dengan pin presisi bila perlu.
 
-**Desain:** *quiet luxury* ala hotel butik. Palet diturunkan dari logo resmi Chasara
-(abu-abu batu `mist` + teal muda `teal` pada atap), dengan latar `bone` dan bagian gelap `slate`.
-Font **Bodoni Moda** (judul) dan **Jost** (teks & wordmark — selaras logo). Token ada di
-`src/index.css` (`@theme`).
+**Desain "Lantai 3":** web ini adalah pemandangan dari rooftop Chasara. Warna diambil dari
+tempatnya: `laut`, `kaca` (railing), `kayu` (meja), `batu` (lantai), dan `lampu`. Judul memakai
+**Krona One**, teks **Plus Jakarta Sans**. Token ada di `src/index.css` (`@theme`).
+
+- **Langit** mengikuti jam Balikpapan (WITA) dan bisa digeser pengunjung. Warna per jam ada di
+  `src/features/sky/keyframes.js`; `skyAt(jam)` menghitung nilai di antaranya, termasuk warna teks
+  yang tetap terbaca.
+- **Galeri** disusun seperti lantai batu alam (`StonePaving`), **footer** memakai ukiran logo di
+  railing kaca (`GlassBand`).
+
+**Foto:** `public/images/` berisi WebP 1440px dan 720px (`-720`). Untuk foto baru, taruh JPEG asli
+di `sumber/foto/` lalu jalankan (butuh `pip install pillow numpy`):
+
+```bash
+python scripts/polish_photos.py sumber/foto public/images
+```
+
+Skrip ini hanya merapikan warna, cahaya, noise, dan ketajaman; isi foto tidak diubah.
 
 ---
 
@@ -114,18 +128,21 @@ Font **Bodoni Moda** (judul) dan **Jost** (teks & wordmark — selaras logo). To
 ```
 src/
 ├── data/            # konten statis (site, rooms, menu, navigation)
-├── lib/             # fungsi murni: format, dates, whatsapp, cx, supabase client
+├── lib/             # fungsi murni: color, format, dates, whatsapp, cx, supabase client
 ├── services/        # bookingRepository (akses Supabase)
-├── features/booking # validateBooking, bookingMessage (logika murni)
-├── hooks/           # useBookingForm, useBookingSubmit, useReveal, useScrolled, useLockBodyScroll
+├── features/
+│   ├── booking/     # validateBooking, bookingMessage (logika murni)
+│   └── sky/         # keyframes, skyAt, clock, dayAtChasara (murni) + SkyProvider, useSky
+├── hooks/           # useBookingForm, useBookingSubmit, useSunIntro, useScrolled, useLockBodyScroll
 ├── components/
-│   ├── ui/          # Button, Field, Container, PageHeader, SectionHeading, Ornament, ...
+│   ├── scene/       # SkyScene, Pinisi, GlassBand, HourSlider
+│   ├── ui/          # Button, Field, Photo, PhotoViewer, PageHeader, SectionHeading, ...
 │   ├── layout/      # Navbar, Footer, ScrollToTop
-│   ├── home/        # bagian-bagian beranda
-│   ├── room/        # PriceTag, RoomDetails, FacilityList, RoomGallery, StayPolicies, HouseRules
-│   ├── coffee/      # MenuList, MenuBoard
+│   ├── home/        # SkyHero, RoomFeature, RooftopFeature, StayInfo
+│   ├── room/        # StonePaving, RoomDetails, FacilityList, StayPolicies, MonthlyStay, HouseRules
+│   ├── coffee/      # MenuList, OpenStatus, RooftopRental
 │   ├── booking/     # BookingForm, BookingSummary
-│   └── shared/      # ClosingCta
+│   └── shared/      # LocationCta
 └── pages/           # Home, Kamar, Coffee, Reservasi, Kontak, NotFound
 ```
 

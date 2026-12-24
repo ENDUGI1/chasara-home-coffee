@@ -7,8 +7,6 @@ export const BRAND = {
   name: 'Chasara Home & Coffee',
   home: 'Chasara Home',
   coffee: 'Chasara Coffee',
-  tagline: 'Nyaman menginap, nikmat ngopi',
-  coffeeTagline: 'Secangkir kopi, sejuta inspirasi',
 }
 
 export const LOCATION = {
@@ -25,11 +23,16 @@ export const LOCATION = {
   },
 }
 
+const mapsQuery = encodeURIComponent(LOCATION.mapsQuery)
+
+export const MAPS_EMBED = `https://www.google.com/maps?q=${mapsQuery}&output=embed`
+export const MAPS_LINK = `https://www.google.com/maps/search/?api=1&query=${mapsQuery}`
+
 /** Nomor WhatsApp dalam format internasional tanpa "+". */
 export const CONTACTS = {
-  reservation: { label: '0878-9820-3915', wa: '6287898203915', role: 'Reservasi kamar' },
-  alternate: { label: '0813-5041-4621', wa: '6281350414621', role: 'Chasara Home' },
-  coffee: { label: '0882-1000-4155', wa: '6288210004155', role: 'Chasara Coffee & event' },
+  reservation: { label: '0878-9820-3915', wa: '6287898203915', role: 'Pesan kamar' },
+  alternate: { label: '0813-5041-4621', wa: '6281350414621', role: 'Chasara Home (cadangan)' },
+  coffee: { label: '0882-1000-4155', wa: '6288210004155', role: 'Coffee dan sewa rooftop' },
 }
 
 export const SOCIAL = {
@@ -45,15 +48,16 @@ export const HOURS = {
 }
 
 export const COFFEE = {
-  floor: 'Lantai 3',
+  floor: 'lantai\u00a03',
   days: 'Setiap hari',
-  services: ['Kolaborasi', 'Event komunitas', 'Private party'],
 }
 
 /** Pesan pembuka default untuk tombol WhatsApp. */
 export const GREETINGS = {
-  home: 'Halo Chasara Home, saya ingin bertanya.',
-  coffee: 'Halo Chasara Coffee, saya ingin bertanya soal event/reservasi tempat.',
+  home: 'Halo Chasara Home, saya mau tanya soal kamar.',
+  coffee: 'Halo Chasara Coffee, saya mau tanya.',
+  rooftop: 'Halo Chasara Coffee, saya mau tanya soal sewa rooftop.',
+  monthly: 'Halo Chasara Home, saya mau tanya harga sewa kamar bulanan.',
 }
 
 /** Peraturan menginap (poster resmi Chasara Home). */
@@ -74,25 +78,25 @@ export const STAY_POLICIES = [
     id: 'check-in',
     title: 'Check-in',
     value: `${HOURS.checkIn} ${HOURS.timezone}`,
-    note: 'Mohon tunjukkan KTP/paspor saat kedatangan.',
+    note: 'Tunjukkan KTP atau paspor waktu datang.',
   },
   {
     id: 'check-out',
     title: 'Check-out',
     value: `${HOURS.checkOut} ${HOURS.timezone}`,
-    note: 'Perlu waktu lebih? Tersedia late check-out.',
+    note: 'Mau lebih lama? Ambil late check-out.',
   },
   {
     id: 'early-check-in',
     title: 'Early check-in',
     price: 90000,
     promo: true,
-    note: 'Normalnya 30% dari harga kamar. Saat ini tanpa biaya.',
+    note: 'Biasanya 30% dari harga kamar. Sekarang lagi gratis.',
   },
   {
     id: 'late-check-out',
     title: 'Late check-out',
     price: 90000,
-    note: '30% dari harga kamar, pukul 13.00–17.00 WITA.',
+    note: '30% dari harga kamar, untuk jam 13.00–17.00.',
   },
 ]

@@ -1,10 +1,9 @@
 import { Link } from 'react-router-dom'
 import { cx } from '../../lib/cx'
 
-const CLASSES =
-  'label inline-flex items-center gap-3 after:h-px after:w-8 after:bg-current after:transition-all after:duration-500 hover:after:w-14'
+const CLASSES = 'font-semibold underline decoration-2 underline-offset-4 decoration-kayu-500 hover:decoration-current'
 
-/** Tautan teks dengan garis penanda — `to` untuk internal, `href` untuk eksternal. */
+/** Tautan teks: `to` untuk internal, `href` untuk eksternal. */
 export default function TextLink({ to, href, className, children }) {
   if (to) {
     return (

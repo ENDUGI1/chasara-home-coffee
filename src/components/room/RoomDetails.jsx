@@ -1,19 +1,19 @@
 import { cx } from '../../lib/cx'
 
-/** Daftar spesifikasi kamar (label : nilai) dengan garis tipis. */
+/** Spesifikasi kamar (label : nilai). */
 export default function RoomDetails({ room, className }) {
   const details = [
     ['Tempat tidur', room.bed],
-    ['Kapasitas', `${room.capacity} tamu`],
-    ['Kamar mandi', `${room.bathroom}, ${room.bathroomDetail.toLowerCase()}`],
+    ['Untuk', `${room.capacity} orang`],
+    ['Kamar mandi', `Di dalam, ${room.bathroomDetail.toLowerCase()}`],
   ]
 
   return (
-    <dl className={cx('border-t border-slate-900/10', className)}>
+    <dl className={cx('grid grid-cols-[auto_1fr] gap-x-8 gap-y-2', className)}>
       {details.map(([label, value]) => (
-        <div key={label} className="flex items-baseline justify-between gap-6 border-b border-slate-900/10 py-4">
-          <dt className="label text-mist-600">{label}</dt>
-          <dd className="text-right text-slate-800">{value}</dd>
+        <div key={label} className="contents">
+          <dt className="text-batu-600">{label}</dt>
+          <dd className="font-medium">{value}</dd>
         </div>
       ))}
     </dl>

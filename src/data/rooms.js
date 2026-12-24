@@ -24,19 +24,19 @@ export const rooms = [
     ],
     bathroomDetail: 'Shower air panas',
     description:
-      'Kamar yang tenang dengan double bed, headboard beludru, dan cahaya hangat di dinding — dilengkapi kamar mandi dalam dengan air panas.',
-    image: '/images/room-01.jpeg',
+      'Double bed dengan headboard beludru, lampu hangat di belakangnya, meja, TV, dan kamar mandi dalam dengan air panas.',
+    image: '/images/room-01.webp',
   },
 ]
 
 export const roomGallery = [
-  { src: '/images/hero-headboard.jpeg', alt: 'Headboard beludru dengan cahaya hangat di Deluxe Room' },
-  { src: '/images/room-01.jpeg', alt: 'Tempat tidur Deluxe Room dengan lukisan di dinding' },
-  { src: '/images/room-04.jpeg', alt: 'Area TV dan meja di Deluxe Room' },
-  { src: '/images/room-07.jpeg', alt: 'Meja, kulkas mini, dan lemari Deluxe Room' },
-  { src: '/images/bath-01.jpeg', alt: 'Kamar mandi dalam dengan shower dan water heater' },
-  { src: '/images/bath-02.jpeg', alt: 'Wastafel dan cermin kamar mandi' },
-  { src: '/images/desk.jpeg', alt: 'Meja kerja, TV, dan kulkas mini Deluxe Room' },
+  { src: '/images/room-01.webp', alt: 'Double bed Deluxe Room dengan lukisan di dinding' },
+  { src: '/images/room-06.webp', alt: 'TV, meja, dan kulkas mini di seberang tempat tidur' },
+  { src: '/images/hero-headboard.webp', alt: 'Headboard beludru dengan lampu hangat di belakangnya' },
+  { src: '/images/bath-02.webp', alt: 'Wastafel dan cermin kamar mandi' },
+  { src: '/images/room-04.webp', alt: 'Meja panjang dan AC di Deluxe Room' },
+  { src: '/images/desk.webp', alt: 'Lemari, cermin, dan meja kerja' },
+  { src: '/images/bath-01.webp', alt: 'Kamar mandi dalam dengan shower air panas' },
 ]
 
 export const DEFAULT_ROOM = rooms[0]

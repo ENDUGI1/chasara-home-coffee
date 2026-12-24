@@ -1,27 +1,27 @@
-import { formatThousands } from '../../lib/format'
+import { formatShortPrice } from '../../lib/format'
 import { cx } from '../../lib/cx'
 
 const TONES = {
-  light: { name: 'text-slate-900', desc: 'text-mist-600', price: 'text-slate-700', rule: 'border-slate-900/10', mark: 'text-teal-700' },
-  dark: { name: 'text-bone-50', desc: 'text-bone-200/55', price: 'text-bone-200/90', rule: 'border-bone-50/10', mark: 'text-teal-300' },
+  light: { desc: 'text-batu-600', rule: 'divide-batu-200' },
+  dark: { desc: 'text-kaca-200', rule: 'divide-laut-700' },
 }
 
-/** Daftar menu bergaya restoran: nama & deskripsi miring, harga di kanan. */
+/** Daftar menu: nama & keterangan di kiri, harga di kanan. */
 export default function MenuList({ items, tone = 'light', className }) {
   const t = TONES[tone]
 
   return (
-    <ul className={className}>
+    <ul className={cx('divide-y', t.rule, className)}>
       {items.map((item) => (
-        <li key={item.name} className={cx('flex items-baseline justify-between gap-6 border-b py-4', t.rule)}>
-          <div>
-            <p className={cx('font-serif text-xl', t.name)}>
-              {item.name}
-              {item.signature && <span className={cx('label ml-3 align-middle text-[0.5625rem]', t.mark)}>Signature</span>}
-            </p>
-            {item.desc && <p className={cx('mt-1 text-sm italic', t.desc)}>{item.desc}</p>}
-          </div>
-          <span className={cx('shrink-0 tabular-nums', t.price)}>{formatThousands(item.price)}</span>
+        <li key={item.name} className="flex items-baseline justify-between gap-6 py-3">
+          <p>
+            <span className="font-semibold">{item.name}</span>
+            {item.signature && (
+              <span className="ml-2 rounded bg-lampu px-1.5 py-0.5 text-[0.8125rem] font-semibold text-laut-900">Andalan</span>
+            )}
+            {item.desc && <span className={cx('ml-2 text-[0.9375rem]', t.desc)}>{item.desc}</span>}
+          </p>
+          <span className="shrink-0 font-semibold tabular-nums">{formatShortPrice(item.price)}</span>
         </li>
       ))}
     </ul>

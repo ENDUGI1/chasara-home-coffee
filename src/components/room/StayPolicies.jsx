@@ -1,30 +1,28 @@
 import { STAY_POLICIES } from '../../data/site'
+import { cx } from '../../lib/cx'
 import { formatRupiah } from '../../lib/format'
 
 function PolicyValue({ policy }) {
   if (policy.value) return policy.value
-  if (policy.promo) {
-    return (
-      <>
-        <em>Gratis</em>
-        <s className="ml-3 font-sans text-sm text-mist-500">{formatRupiah(policy.price)}</s>
-      </>
-    )
-  }
-  return formatRupiah(policy.price)
+  if (!policy.promo) return formatRupiah(policy.price)
+  return (
+    <>
+      Gratis <s className="ml-1 font-sans text-base tracking-normal text-batu-600">{formatRupiah(policy.price)}</s>
+    </>
+  )
 }
 
-/** Jam masuk/keluar & biaya tambahan dalam empat kolom terpusat. */
-export default function StayPolicies() {
+/** Jam masuk/keluar & biaya tambahannya. */
+export default function StayPolicies({ className }) {
   return (
-    <dl className="grid gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+    <dl className={cx('grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4', className)}>
       {STAY_POLICIES.map((policy) => (
-        <div key={policy.id} className="px-6 text-center lg:border-l lg:border-slate-900/10 lg:first:border-l-0">
-          <dt className="label text-teal-700">{policy.title}</dt>
-          <dd className="mt-4 font-serif text-[1.75rem] leading-none text-slate-900">
+        <div key={policy.id}>
+          <dt className="font-semibold">{policy.title}</dt>
+          <dd className="mt-1 font-display text-2xl tracking-tight">
             <PolicyValue policy={policy} />
           </dd>
-          <dd className="mx-auto mt-4 max-w-[15rem] text-[0.9375rem] leading-relaxed text-slate-600">{policy.note}</dd>
+          <dd className="mt-2 max-w-xs text-batu-600">{policy.note}</dd>
         </div>
       ))}
     </dl>

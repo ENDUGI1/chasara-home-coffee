@@ -3,8 +3,8 @@ import { cx } from '../../lib/cx'
 
 const inputClass = (hasError) =>
   cx(
-    'mt-2 w-full border-0 border-b bg-transparent px-0 py-3 text-[1.0625rem] text-slate-900 outline-none transition-colors duration-300 placeholder:text-mist-400 focus:border-slate-900',
-    hasError ? 'border-red-700/70' : 'border-slate-900/20',
+    'mt-2 min-h-12 w-full rounded-control border-2 bg-white px-4 py-2.5 text-laut-900 placeholder:text-batu-600/80',
+    hasError ? 'border-red-700' : 'border-batu-400 hover:border-laut-700',
   )
 
 /**
@@ -17,9 +17,9 @@ export default function Field({ id, label, hint, error, optional, className, chi
 
   return (
     <div className={className}>
-      <label htmlFor={id} className="label flex items-baseline justify-between text-slate-600">
-        <span>{label}</span>
-        {optional && <span className="tracking-[0.15em] text-mist-500 normal-case">opsional</span>}
+      <label htmlFor={id} className="font-semibold">
+        {label}
+        {optional && <span className="font-normal text-batu-600"> (boleh kosong)</span>}
       </label>
       {cloneElement(children, {
         id,
@@ -28,12 +28,12 @@ export default function Field({ id, label, hint, error, optional, className, chi
         className: inputClass(Boolean(error)),
       })}
       {hint && !error && (
-        <p id={hintId} className="mt-2 text-sm text-mist-600">
+        <p id={hintId} className="mt-1.5 text-[0.9375rem] text-batu-600">
           {hint}
         </p>
       )}
       {error && (
-        <p id={errorId} className="mt-2 text-sm text-red-800">
+        <p id={errorId} className="mt-1.5 text-[0.9375rem] font-medium text-red-800">
           {error}
         </p>
       )}
